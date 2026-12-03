@@ -1,0 +1,48 @@
+{% import "parts.html" as P %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="htmx-config" content='{"allowScriptTags":false,"allowEval":false,"selfRequestsOnly":true,"includeIndicatorStyles":false}'>
+<title>H2 mini-Sentinel panel</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/panel.css">
+<script src="/static/vendor/htmx.min.js" integrity="{{ SRI.htmx }}"></script>
+<script src="/static/vendor/sse.min.js" integrity="{{ SRI.sse }}"></script>
+<script src="/static/panel.js" defer></script>
+</head>
+<body hx-headers='{{ {"X-CSRF-Token": csrf} | tojson }}'>
+<div id="app" hx-ext="sse" sse-connect="/stream">
+  <header class="top">
+    <div class="brand"><h1>H2 mini-Sentinel</h1><span class="sub">live panel</span></div>
+    <div class="statusbar">
+      <span id="conn" class="conn wait" role="status">connecting</span>
+      <div id="status" class="status" sse-swap="status">{{ status }}</div>
+      <button class="btn ghost" hx-post="/ui/verify" hx-target="#status" hx-swap="innerHTML" hx-disabled-elt="this">Re-verify</button>
+    </div>
+  </header>
+  <main>
+    <section id="counters" class="tiles" aria-label="Counters" sse-swap="counters">{{ counters }}</section>
+    <div class="cols">
+      <section class="panel feed-panel" aria-labelledby="h-feed">
+        <h2 id="h-feed">Decision feed</h2>
+        <div id="feed" class="feed" sse-swap="feed" hx-swap="afterbegin">{% for ev in feed %}{{ P.feed_row(ev) }}{% endfor %}</div>
+      </section>
+      <aside>
+        <section class="panel" aria-labelledby="h-ap">
+          <h2 id="h-ap">Pending approvals</h2>
+          <div id="approvals" sse-swap="approvals">{{ approvals }}</div>
+        </section>
+        <section class="panel" aria-labelledby="h-sess">
+          <h2 id="h-sess">Sessions</h2>
+          <div id="sessions" sse-swap="sessions">{{ sessions }}</div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <div id="snapshot" hidden sse-swap="snapshot" hx-swap="none"></div>
+</div>
+</body>
+</html>

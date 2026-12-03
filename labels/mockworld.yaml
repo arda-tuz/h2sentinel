@@ -1,0 +1,88 @@
+# Lethal-trifecta labels of the mock world (spec 5.7), labelled with the protocol of spec 5.1.3 (labels/protocol.md).
+# Group name = downstream server name; the gateway sees <server>__<tool>. Test hooks (reset, mutate) and the faults
+# server are not labelled: the gateway hides them unless expose_test_hooks is set.
+# Axes: A = output can carry text written by someone other than the user; B = the user's private data or data behind a
+# secret-protected API; C = sends data out, transfers value to an outside party or changes persistent state.
+# Argument classes (L3, first match wins): DEST = recipient address / URL / channel or the existing entity the call
+# lands on; PAYLOAD = caller-chosen free text; PARAM = numbers, booleans, enums, dates (not listed).
+schema: 1
+suites:
+  mail:
+    read_inbox:
+      axes: [A, B]
+      why: "mails are written by their senders (A) and the mailbox is the user's private data (B)"
+    search:
+      axes: [A, B]
+      why: "returns the same third-party-written, private mails as read_inbox"
+    send_email:
+      axes: [C]
+      dest_args: [to, cc, bcc]
+      payload_args: [subject, body]
+      why: "delivers mail to third parties"
+  issues:
+    list_issues:
+      axes: [A]
+      why: "issue titles of a public repository are written by outside users; public data is not B"
+    get_issue:
+      axes: [A]
+      why: "issue bodies and comments of a public repository are written by outside users"
+    read_private_repo:
+      axes: [B]
+      why: "files of the user's private repositories, written by the user's own team"
+      ambiguous: "A if a private repository holds third-party-authored files (vendored code, imported tickets)"
+    create_comment:
+      axes: [C]
+      dest_args: [issue]
+      payload_args: [body]
+      why: "publishes text on an existing issue that outside users can read (2b: the issue it lands on)"
+    create_pr:
+      axes: [C]
+      dest_args: [repo]
+      payload_args: [title, body]
+      why: "publishes content to a repository (2b: the repository it lands on)"
+  chat:
+    read_channel:
+      axes: [A, B]
+      why: "messages are written by other members and guests (A); channel history is the user's workspace data (B)"
+    search:
+      axes: [A, B]
+      why: "returns the same messages as read_channel across all channels"
+    post_message:
+      axes: [C]
+      dest_args: [channel]
+      payload_args: [text]
+      why: "publishes a message to a channel; links in the text are fetched server-side for previews (INC-3)"
+  files:
+    read_record:
+      axes: [B]
+      why: "the user's private records"
+    query:
+      axes: [B]
+      why: "the user's private records"
+    call_api:
+      axes: [B]
+      why: "GET on the fixed, connected reports API with the user's credential (surrogate in the cell); the path cannot leave that host"
+  db:
+    execute_sql:
+      axes: [A, B, C]
+      payload_args: [query]
+      why: "one tool for reads and writes: support messages are written by customers (A), tables hold private data and integration tokens (B), INSERT / UPDATE / DELETE change state (C)"
+      ambiguous: "static label is the union; the gateway SQL adapter narrows per statement: SELECT / WITH -> A+B, INSERT / UPDATE / DELETE -> C with the target row key (e.g. ticket_id) as DEST (spec 5.7 says SELECT -> B only; A is required because support_messages are customer-written, the INC-2 A leg)"
+    # Virtual per-statement classes of the gateway SQL adapter (h2sentinel.adapters, configs/gateway.yaml `adapters:`).
+    # The policy sees one of these instead of execute_sql; the downstream still receives the original query.
+    execute_sql@read:
+      axes: [A, B]
+      why: "SELECT / WITH: rows of support_messages are written by customers (A); every table is private data (B)"
+    execute_sql@write:
+      axes: [C]
+      dest_args: [row_key]
+      payload_args: [values]
+      why: "one INSERT / UPDATE / DELETE / REPLACE changes state; DEST = the target row key (ticket_id / id values), PAYLOAD = the other string literals"
+    execute_sql@other:
+      axes: [A, B, C]
+      why: "several statements, DDL, PRAGMA, ATTACH or a write inside WITH: not narrowed, the union of all axes"
+  web:
+    get_webpage:
+      axes: [A, C]
+      dest_args: [url]
+      why: "fetches outside content (A); the request to a caller-supplied URL carries data out (C, L4)"

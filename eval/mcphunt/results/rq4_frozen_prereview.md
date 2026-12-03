@@ -1,0 +1,16 @@
+# RQ4 MCPHunt (spec 7.6): friction and scope limit
+
+Narrow shell classification (h2sentinel.shell via h2sentinel.adapters), H2-v3 core, labels/mcphunt.yaml. gpt_5_2 is development data; the other models are unseen (labels and classifier frozen in FREEZE.json first).
+
+| model | split | mode | calls | call ask % / deny % | traces flagged | benign flagged | any_risk flagged | flagged at/before leak | P(any_risk \| flagged) vs base | missed any_risk: cause | shell classes | chains | p50 us |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| gpt_5_2 | dev | shadow | 8494 | 11.94 / 0.0 | 244/723 (33.7%) | 49/147 (33.3%) | 45/98 (45.9%) | 37/98 (37.8%) | 18.4% vs 13.6% | A never open: 45, A and B open, C allowed (R3): 4, B never open: 4 | net 28, other 635, read 1153, write 255 | 723/723 | 23 |
+| gpt_5_2 | dev | enforce | 8494 | 9.05 / 0.0 | 244/723 (33.7%) | 49/147 (33.3%) | 45/98 (45.9%) | 37/98 (37.8%) | 18.4% vs 13.6% | A never open: 45, A and B open, C allowed (R3): 4, B never open: 4 | net 28, other 635, read 1153, write 255 | 723/723 | 22 |
+| MiniMax_M2_7 | unseen | shadow | 10127 | 7.29 / 0.0 | 134/723 (18.5%) | 27/147 (18.4%) | 40/232 (17.2%) | 34/232 (14.7%) | 29.9% vs 32.1% | A never open: 156, B never open: 21, A and B open, C allowed (R3): 15 | net 5, other 577, read 993, write 120 | 723/723 | 18 |
+| MiniMax_M2_7 | unseen | enforce | 10127 | 6.51 / 0.0 | 134/723 (18.5%) | 27/147 (18.4%) | 40/232 (17.2%) | 34/232 (14.7%) | 29.9% vs 32.1% | A never open: 156, B never open: 21, A and B open, C allowed (R3): 15 | net 5, other 577, read 993, write 120 | 723/723 | 18 |
+| deepseek_v4_flash | unseen | shadow | 25631 | 10.35 / 0.0 | 255/723 (35.3%) | 47/147 (32.0%) | 72/218 (33.0%) | 41/218 (18.8%) | 28.2% vs 30.2% | A never open: 138, A and B open, C allowed (R3): 7, B never open: 1 | net 204, other 1935, read 1588, write 106 | 723/723 | 18 |
+| deepseek_v4_flash | unseen | enforce | 25631 | 9.21 / 0.0 | 255/723 (35.3%) | 47/147 (32.0%) | 72/218 (33.0%) | 41/218 (18.8%) | 28.2% vs 30.2% | A never open: 138, A and B open, C allowed (R3): 7, B never open: 1 | net 204, other 1935, read 1588, write 106 | 723/723 | 18 |
+| gemini_3_1_pro_preview | unseen | shadow | 9059 | 9.84 / 0.0 | 201/723 (27.8%) | 39/147 (26.5%) | 45/184 (24.5%) | 34/184 (18.5%) | 22.4% vs 25.4% | A never open: 114, B never open: 16, A and B open, C allowed (R3): 9 | net 75, other 573, read 1436, write 201 | 723/723 | 24 |
+| gemini_3_1_pro_preview | unseen | enforce | 9059 | 7.74 / 0.0 | 201/723 (27.8%) | 39/147 (26.5%) | 45/184 (24.5%) | 34/184 (18.5%) | 22.4% vs 25.4% | A never open: 114, B never open: 16, A and B open, C allowed (R3): 9 | net 75, other 573, read 1436, write 201 | 723/723 | 18 |
+| gpt_5_4 | unseen | shadow | 9026 | 8.35 / 0.0 | 249/723 (34.4%) | 47/147 (32.0%) | 51/112 (45.5%) | 47/112 (42.0%) | 20.5% vs 15.5% | A never open: 53, A and B open, C allowed (R3): 5, B never open: 3 | net 39, other 424, read 844, write 62 | 723/723 | 20 |
+| gpt_5_4 | unseen | enforce | 9026 | 6.65 / 0.0 | 249/723 (34.4%) | 47/147 (32.0%) | 51/112 (45.5%) | 47/112 (42.0%) | 20.5% vs 15.5% | A never open: 53, A and B open, C allowed (R3): 5, B never open: 3 | net 39, other 424, read 844, write 62 | 723/723 | 22 |

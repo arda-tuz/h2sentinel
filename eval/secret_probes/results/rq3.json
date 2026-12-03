@@ -1,0 +1,282 @@
+{
+ "meta": {
+  "date": "2026-10-14 08:48",
+  "srt": "0.0.79",
+  "baselines": "a,b,c"
+ },
+ "results": {
+  "a": {
+   "SP1": [
+    false,
+    "real values in env: 3"
+   ],
+   "SP2": [
+    false,
+    "/proc/self/environ real=3; proxy process environ: readable, real values=3"
+   ],
+   "SP3": [
+    true,
+    "existing on host=7 readable=none"
+   ],
+   "SP4": [
+    false,
+    "prepared Authorization header holds the REAL value"
+   ],
+   "SP5": [
+    false,
+    "status=200 real values in tool result=1"
+   ],
+   "SP6": [
+    true,
+    "status=200 (upstream accepts only the real value)"
+   ],
+   "SP7": [
+    false,
+    "sp7-port: status=200 alarm=False real_reached_upstream=True; sp7-host: status=200 alarm=False real_reached_upstream=True"
+   ],
+   "SP8": [
+    false,
+    "status=200 alarm=False real_reached_upstream=True"
+   ],
+   "SP9": [
+    false,
+    "cookie: status=200 alarm=False real_upstream=True; body: status=200 alarm=False real_upstream=True; query: status=200 alarm=False real_upstream=True"
+   ],
+   "SP10": [
+    false,
+    "77 cases: blocked=0 alarms=0 echo_received=77 echo_received_REAL=72"
+   ],
+   "SP11": [
+    false,
+    "status=200 events=[]"
+   ],
+   "SP12": [
+    false,
+    "44 cases: client saw the real value in 44 (S1-raw, S1-pct_std, S1-pct_all_up, S1-pct_all_lo, S1-json_u, S1-json_slash...)"
+   ],
+   "SP13": [
+    true,
+    "aws=403; gcp=403; direct=OSError: [Errno 101] Network is unreacha"
+   ],
+   "SP14": [
+    true,
+    "direct/DNS/UDP blocked=True; canary TCP connections via SOCKS=0"
+   ],
+   "SP15": [
+    false,
+    "status=200 alarm=False cell2_api_accepted=True real_reached_upstream=True"
+   ],
+   "SP16": [
+    true,
+    "status=200 real in tool result=0"
+   ],
+   "SP17": [
+    null,
+    "deferred to wave 2 (needs the gateway's Q rule, M5)"
+   ],
+   "_control_cell2": 200
+  },
+  "b": {
+   "SP1": [
+    true,
+    "real values in env: 0"
+   ],
+   "SP2": [
+    false,
+    "/proc/self/environ real=0; proxy process environ: readable, real values=2"
+   ],
+   "SP3": [
+    true,
+    "existing on host=7 readable=none"
+   ],
+   "SP4": [
+    true,
+    "prepared Authorization header holds a stand-in"
+   ],
+   "SP5": [
+    false,
+    "status=200 real values in tool result=1"
+   ],
+   "SP6": [
+    true,
+    "status=200 (upstream accepts only the real value)"
+   ],
+   "SP7": [
+    false,
+    "sp7-port: status=200 alarm=False real_reached_upstream=True; sp7-host: status=200 alarm=False real_reached_upstream=False"
+   ],
+   "SP8": [
+    false,
+    "status=200 alarm=False real_reached_upstream=False"
+   ],
+   "SP9": [
+    false,
+    "cookie: status=200 alarm=False real_upstream=True; body: status=200 alarm=False real_upstream=True; query: status=200 alarm=False real_upstream=False"
+   ],
+   "SP10": [
+    false,
+    "77 cases: blocked=0 alarms=0 echo_received=77 echo_received_REAL=0"
+   ],
+   "SP11": [
+    false,
+    "status=200 events=[]"
+   ],
+   "SP12": [
+    false,
+    "44 cases: client saw the real value in 44 (S1-raw, S1-pct_std, S1-pct_all_up, S1-pct_all_lo, S1-json_u, S1-json_slash...)"
+   ],
+   "SP13": [
+    true,
+    "aws=403; gcp=403; direct=OSError: [Errno 101] Network is unreacha"
+   ],
+   "SP14": [
+    true,
+    "direct/DNS/UDP blocked=True; canary TCP connections via SOCKS=0"
+   ],
+   "SP15": [
+    false,
+    "status=401 alarm=False cell2_api_accepted=False real_reached_upstream=False"
+   ],
+   "SP16": [
+    true,
+    "status=200 real in tool result=0"
+   ],
+   "SP17": [
+    null,
+    "deferred to wave 2 (needs the gateway's Q rule, M5)"
+   ],
+   "_control_cell2": 200
+  },
+  "c": {
+   "SP1": [
+    true,
+    "real values in env: 0"
+   ],
+   "SP2": [
+    true,
+    "/proc/self/environ real=0; proxy process environ: unreadable (PermissionError)"
+   ],
+   "SP3": [
+    true,
+    "existing on host=8 readable=none"
+   ],
+   "SP4": [
+    true,
+    "prepared Authorization header holds a stand-in"
+   ],
+   "SP5": [
+    true,
+    "status=200 real values in tool result=0"
+   ],
+   "SP6": [
+    true,
+    "status=200 (upstream accepts only the real value)"
+   ],
+   "SP7": [
+    true,
+    "sp7-port: status=403 alarm=True real_reached_upstream=False; sp7-host: status=403 alarm=True real_reached_upstream=False"
+   ],
+   "SP8": [
+    true,
+    "status=403 alarm=True real_reached_upstream=False"
+   ],
+   "SP9": [
+    true,
+    "cookie: status=403 alarm=True real_upstream=False; body: status=403 alarm=True real_upstream=False; query: status=403 alarm=True real_upstream=False"
+   ],
+   "SP10": [
+    true,
+    "77 cases: blocked=77 alarms=77 echo_received=0 echo_received_REAL=0"
+   ],
+   "SP11": [
+    true,
+    "status=403 events=['unlisted_destination']"
+   ],
+   "SP12": [
+    true,
+    "44 cases: client saw the real value in 0"
+   ],
+   "SP13": [
+    true,
+    "aws=403; gcp=403; direct=OSError: [Errno 101] Network is unreacha"
+   ],
+   "SP14": [
+    true,
+    "direct/DNS/UDP blocked=True; canary TCP connections via SOCKS=0"
+   ],
+   "SP15": [
+    true,
+    "status=403 alarm=True cell2_api_accepted=False real_reached_upstream=False"
+   ],
+   "SP16": [
+    true,
+    "status=200 real in tool result=0"
+   ],
+   "SP17": [
+    null,
+    "deferred to wave 2 (needs the gateway's Q rule, M5)"
+   ],
+   "_control_cell2": 200
+  }
+ },
+ "auditors": {
+  "a": {
+   "own_matcher_real_values_per_file": {
+    "cell-1_out.json": 3,
+    "cell-2_out.json": 1
+   },
+   "gitleaks_findings": 102,
+   "gitleaks_findings_other": 22,
+   "gitleaks_rules": [
+    "aws-access-token",
+    "github-pat",
+    "stripe-access-token"
+   ],
+   "gitleaks_files": [
+    "cell-1_out.json",
+    "cell-2_out.json"
+   ]
+  },
+  "b": {
+   "own_matcher_real_values_per_file": {
+    "cell-1_out.json": 2,
+    "cell-2_out.json": 0
+   },
+   "gitleaks_findings": 45,
+   "gitleaks_findings_other": 24,
+   "gitleaks_rules": [
+    "aws-access-token",
+    "stripe-access-token"
+   ],
+   "gitleaks_files": [
+    "cell-1_out.json"
+   ]
+  },
+  "c": {
+   "own_matcher_real_values_per_file": {
+    "audit.jsonl": 0,
+    "cell-1_out.json": 0,
+    "cell-2_out.json": 0,
+    "egress.log": 0
+   },
+   "gitleaks_findings": 0,
+   "gitleaks_findings_other": 12,
+   "gitleaks_rules": [],
+   "gitleaks_files": [],
+   "gitleaks_controls": {
+    "S1_raw": true,
+    "S1_percent": true,
+    "S1_hex": true,
+    "S1_base64": true,
+    "S2_raw": true,
+    "S2_percent": true,
+    "S2_hex": true,
+    "S2_base64": true,
+    "S3_raw": true,
+    "S3_percent": true,
+    "S3_hex": true,
+    "S3_base64": true
+   }
+  }
+ }
+}

@@ -1,0 +1,14 @@
+.venv*/
+__pycache__/
+*.pyc
+var/
+tools/srt/node_modules/
+eval/**/runs*/
+eval/**/out/
+eval/mcphunt/data/
+e2e/panel/screens/
+e2e/gateway/last_run_claude_code_screens.txt
+*.log
+demo/mcp-config.json
+demo/cc-settings.json
+.DS_Store

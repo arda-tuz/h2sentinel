@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% if entering %}<meta http-equiv="refresh" content="0;url=/">{% endif %}
+<title>H2 mini-Sentinel sign-in</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/panel.css">
+</head>
+<body class="login-body">
+<main class="login">
+  <div class="brand"><h1>H2 mini-Sentinel</h1><span class="sub">live panel</span></div>
+  {% if entering %}
+  <p>Signed in. <a href="/">Open the panel</a>.</p>
+  {% else %}
+  <p>Paste the panel key that <code>h2ctl up</code> printed in your terminal. The key never leaves this machine.</p>
+  {% if error %}<p class="login-error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/login">
+    <label for="key">Panel key</label>
+    <input id="key" name="key" type="password" autocomplete="off" required autofocus>
+    <button class="btn approve" type="submit">Open panel</button>
+  </form>
+  {% endif %}
+</main>
+</body>
+</html>

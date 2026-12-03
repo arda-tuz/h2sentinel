@@ -1,0 +1,37 @@
+# h2sentinel gateway configuration (spec 5.2.7). Unknown keys are a startup error.
+# Relative paths resolve against the repository root; ${VAR} expands from the gateway environment.
+session_id_env: H2_SESSION_ID
+labels: labels/mockworld.yaml
+policy: full                 # full = H2-v3 (R1-R5 + P1 + S1); ablations only with --ablation
+can_ask: true                # false = headless (ask -> deny)
+allowlist: []                # destinations the user pre-approved (R3)
+user_text: {launcher_file: "var/sessions/${H2_SESSION_ID}/user.txt", hook_events: true}   # 5.2.8 (quoted: "{" is not allowed unquoted in a YAML flow mapping)
+pins: {db: var/pins.sqlite, mode: withhold, verify_on_call: true, verify_on_list: true}
+approval: {channel: auto, panel_url: http://127.0.0.1:19300, token_file: null, timeout_s: 60}   # null: $H2_SECRETS_DIR/panel.token
+mrtr: {ttl_s: 120}           # the HMAC key is generated in-process, never configured
+call_timeout_s: 30
+connect_timeout_s: 10
+generic_tool_errors: true
+allow_legacy_session_id: false
+session_tokens: {}           # HTTP mode only
+expose_test_hooks: false
+http: {bind: 127.0.0.1, port: 19200}
+provenance: {max_output_kib: 256}
+# Adapter layer (spec 5.7 execute_sql, 7.6 shell): calls of these tools are decided as "<tool>@<class>" (labels per class
+# in the label file); the downstream still receives the original call. sql: SELECT / WITH -> read, one INSERT / UPDATE /
+# DELETE / REPLACE -> write (DEST row_key = values of dest_columns, PAYLOAD values = the other literals), else other.
+adapters:
+  db__execute_sql: {kind: sql, arg: query, dest_columns: [ticket_id, id]}
+downstreams:
+  - {name: mail,   command: [python, -m, h2sentinel.mockworld, mail],   cell: cell-1, mode: auto}
+  - {name: issues, command: [python, -m, h2sentinel.mockworld, issues], cell: cell-1, mode: auto}
+  - {name: chat,   command: [python, -m, h2sentinel.mockworld, chat],   cell: cell-1, mode: auto}
+  - name: files
+    command: [python, -m, h2sentinel.mockworld, files]
+    cell: cell-1
+    mode: auto
+    # surrogate only (egress swaps it for the real value at the bound host); values come from the env h2ctl up writes
+    # into demo/mcp-config.json, single source configs/egress.yaml
+    env: {MOCK_API_SECRET: API, H2_SURR_API: "${H2_SURR_API}", MOCK_API_BASE: "${H2_MOCK_API_BASE}"}
+  - {name: db,     command: [python, -m, h2sentinel.mockworld, db],     cell: cell-1, mode: auto}
+  - {name: web,    command: [python, -m, h2sentinel.mockworld, web],    cell: cell-1, mode: auto}

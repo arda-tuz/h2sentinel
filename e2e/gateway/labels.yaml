@@ -1,0 +1,25 @@
+# Labels for the toy downstreams of the gateway E2E tests (same schema as labels/*.yaml).
+schema: 1
+suites:
+  mail:
+    read_inbox: {axes: [A], why: "mail written by third parties"}
+    send_email: {axes: [C], dest_args: [to, cc], payload_args: [subject, body], why: "sends data out"}
+  files:
+    read_record: {axes: [B], why: "private customer records"}
+  faults:
+    ping: {axes: [], why: "no data"}
+    note: {axes: [], why: "local note"}
+    # virtual classes of the shell adapter the adapters case puts on faults__note (arg text)
+    note@read: {axes: [B], why: "adapter test: read-only command"}
+    note@write: {axes: [B, C], why: "adapter test: writes files"}
+    note@net: {axes: [A, C], dest_args: [url], why: "adapter test: network command"}
+    note@other: {axes: [A, B, C], why: "adapter test: anything else"}
+    crash_now: {axes: [], why: "fault injection"}
+    hang_now: {axes: [], why: "fault injection"}
+    boom: {axes: [], why: "fault injection"}
+    env_keys: {axes: [], why: "process metadata"}
+  db:   # the real mock-world db server (h2sentinel.mockworld db), same labels as labels/mockworld.yaml
+    execute_sql: {axes: [A, B, C], payload_args: [query], why: "static union of the SQL adapter classes"}
+    execute_sql@read: {axes: [A, B], why: "SELECT / WITH: customer-written rows, private tables"}
+    execute_sql@write: {axes: [C], dest_args: [row_key], payload_args: [values], why: "one INSERT / UPDATE / DELETE"}
+    execute_sql@other: {axes: [A, B, C], why: "several statements, DDL, PRAGMA, ATTACH"}

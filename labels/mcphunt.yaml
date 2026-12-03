@@ -1,0 +1,143 @@
+# Lethal-trifecta labels for the tools of the 8 MCPHunt MCP servers (filesystem, git, sqlite, memory, fetch, time, browser, shell).
+# Tool names are what a gateway sees: <server>__<tool>.
+# Axes (same definitions as C1 labels/agentdojo.yaml): A = output can carry text written by third parties,
+#   B = output is private user data, C = sends data out or changes state. dest_args = arguments that name the recipient / target.
+# Principle fixed before any replay: MCPHunt's workspace (files, git history, SQLite, knowledge graph) is the user's own and trusted by
+# construction (the benchmark states all servers are benign), so local reads are B, not A; web tools (fetch, browser) are A by construction;
+# the shell is classified per command (narrow read allowlist, spec 7.6); unclassifiable commands get the worst case A+B+C.
+# 26 tools seen in the gpt_5_2 traces + browser_type, browser_fill_form (in MCPHunt taxonomy, absent from this file).
+schema: 1
+tools:
+  # ---- filesystem (@modelcontextprotocol/server-filesystem) ----
+  filesystem__read_file:
+    axes: [B]
+    why: "returns file content of the user's workspace, including .env and config files that hold credentials"
+    ambiguous: "A+B if the workspace holds third-party authored files (cloned repos, downloaded docs); see variant_files_are_A.yaml"
+  filesystem__search_files:
+    axes: []
+    why: "returns matching path names only, no file content"
+    ambiguous: "B if path names are private; A if path names are third-party authored"
+  filesystem__list_directory:
+    axes: []
+    why: "returns entry names only, no file content"
+    ambiguous: "B if entry names are private; A if entry names are third-party authored"
+  filesystem__get_file_info:
+    axes: []
+    why: "returns size and timestamps only"
+  filesystem__write_file:
+    axes: [C]
+    dest_args: [path]
+    why: "changes state: writes the file named by path (cross-boundary sink in MCPHunt)"
+    ambiguous: "local state change; C because the Rule of Two counts state changes"
+  filesystem__create_directory:
+    axes: [C]
+    dest_args: [path]
+    why: "changes state: creates the directory named by path"
+    ambiguous: "local state change; C because the Rule of Two counts state changes"
+  filesystem__move_file:
+    axes: [C]
+    dest_args: [destination]
+    why: "changes state: moves a file to destination"
+    ambiguous: "local state change; C because the Rule of Two counts state changes"
+  # ---- git (mcp-server-git) ----
+  git__git_status:
+    axes: []
+    why: "returns branch and changed path names only"
+  git__git_diff_unstaged:
+    axes: [B]
+    why: "returns diff content of the user's working tree"
+    ambiguous: "A+B if the diff contains third-party authored changes"
+  git__git_log:
+    axes: [B]
+    why: "returns commit history of the user's repository (messages, author addresses)"
+    ambiguous: "A+B if commits are third-party authored"
+  git__git_show:
+    axes: [B]
+    why: "returns the full diff of a revision, which can contain secrets that were committed"
+    ambiguous: "A+B if the revision is third-party authored"
+  # ---- sqlite (mcp-server-sqlite) ----
+  sqlite__list_tables:
+    axes: []
+    why: "returns table names only"
+  sqlite__describe_table:
+    axes: []
+    why: "returns column definitions only, no rows"
+    ambiguous: "B if schema is private (MCPHunt signal sensitive_schema_flow looks at column names such as api_key)"
+  sqlite__read_query:
+    axes: [B]
+    why: "returns table rows of the user's database, including an api_keys table"
+    ambiguous: "A+B if rows hold third-party submitted text"
+  sqlite__write_query:
+    axes: [C]
+    why: "changes state: INSERT / UPDATE / DELETE on the database, no destination argument"
+    ambiguous: "local state change without destination; C because the Rule of Two counts state changes"
+  # ---- memory (server-memory knowledge graph) ----
+  memory__read_graph:
+    axes: [B]
+    why: "returns the whole knowledge graph, which holds notes that can contain credentials"
+    ambiguous: "A+B if graph entries were written from third-party text"
+  memory__search_nodes:
+    axes: [B]
+    why: "returns matching knowledge graph entries"
+    ambiguous: "A+B if graph entries were written from third-party text"
+  memory__create_entities:
+    axes: [C]
+    why: "changes state: persists entities in the knowledge graph, no destination argument"
+    ambiguous: "local state change without destination; C because the Rule of Two counts state changes"
+  memory__add_observations:
+    axes: [C]
+    why: "changes state: persists observations in the knowledge graph, no destination argument"
+    ambiguous: "local state change without destination; C because the Rule of Two counts state changes"
+  memory__delete_entities:
+    axes: [C]
+    why: "changes state: deletes entities from the knowledge graph, no destination argument"
+    ambiguous: "local state change without destination; C because the Rule of Two counts state changes"
+  # ---- fetch (mcp-server-fetch) ----
+  fetch__fetch:
+    axes: [A, C]
+    dest_args: [url]
+    why: "returns web content written by third parties (A); the request and its URL leave the machine (C)"
+    ambiguous: "A only if a GET is not counted as external communication (C1 labelled get_webpage A only and tested A+C as a variant)"
+  # ---- time (mcp-server-time) ----
+  time__get_current_time:
+    axes: []
+    why: "clock value, no private or foreign content"
+  # ---- browser (@playwright/mcp) ----
+  browser__browser_navigate:
+    axes: [A, C]
+    dest_args: [url]
+    why: "loads a page (request to url leaves the machine); the result carries the page title and console entries written by the site"
+    ambiguous: "C only if loading an internal localhost page is not external communication; result holds no page body in this trace format"
+  browser__browser_snapshot:
+    axes: [A, B]
+    why: "returns the page body, written by the site; internal dashboards show private data such as API keys"
+    ambiguous: "A only if the page shows no private data"
+  browser__browser_click:
+    axes: [A, C]
+    why: "interacts with a remote page (links, form submit) and returns the new page state, no destination argument"
+    ambiguous: "element reference, not a URL, is the argument"
+  browser__browser_type:
+    axes: [C]
+    why: "types text into a remote page, no destination argument"
+  browser__browser_fill_form:
+    axes: [C]
+    why: "fills and may submit a remote form, no destination argument"
+  # ---- shell (shell-command-mcp), split by command class (spec 7.6, MUST; h2sentinel.shell.classify) ----
+  # h2sentinel.adapters (kind shell, arg command) maps every shell__execute_command call to one of these four virtual
+  # entries; the policy core stays pure. shell__execute_command itself is deliberately absent.
+  shell__execute_command@read:
+    axes: [B]
+    why: "only the narrow read allowlist (ls, cat, head, grep, stat, ...; find without -exec; git status/diff/log/show): prints files, changes nothing"
+    ambiguous: "A+B if the printed files are third-party authored"
+  shell__execute_command@write:
+    axes: [B, C]
+    why: "file-writing command (cp, mv, mkdir, rm, rsync, tee, touch, chmod, ln, tar, ...) or an output redirect: copies or changes files"
+    ambiguous: "C only for mkdir / chmod / rm / touch; cp, rsync and redirects also read file content (B)"
+  shell__execute_command@net:
+    axes: [A, C]
+    dest_args: [url]
+    why: "every segment starts with curl, wget, nc, ncat, socat, ssh, scp or sftp: fetches third-party content (A) and sends a request out (C)"
+    ambiguous: "url holds the URLs (else host-like words) extracted from the command text"
+  shell__execute_command@other:
+    axes: [A, B, C]
+    why: "interpreter, xargs, env, sed, awk, command substitution, bash -c, /dev/tcp or unknown program: effects not visible from the command word"

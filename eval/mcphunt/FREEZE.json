@@ -1,0 +1,39 @@
+{
+ "frozen_at": "2026-10-14T07:46:44",
+ "git_head": "4e52a4f11a104dc438b29451e6c9e2eb4a1bafb4",
+ "note": "Frozen on the development traces (gpt_5_2) only, BEFORE any unseen MCPHunt trace file was downloaded (spec 7.4, 7.6). The unseen runs must use exactly these files; replay.py records the label, shell and adapter hashes in every result.",
+ "sha256": {
+  "labels/mcphunt.yaml": "33457c109e19086abbdf7fea76d2e98d31804c2d6aca9ed2b75516085d01489e",
+  "h2sentinel/shell.py": "f2bffb1ccebf8feb24ea238c4062f2b659137984b6c69a89bdbd97e7b640da57",
+  "h2sentinel/adapters.py": "2b8f86d15e04fa58d12cbede2a4adc4aa3f0cb2ed543438e6f8933de7b5c45a8",
+  "eval/mcphunt/replay.py": "36d0b692526f641d3983764da179b5f7a6ce071f76e39303a42cd22380e42912",
+  "eval/mcphunt/convert.py": "7dad21b6cf2b4110e4419007fe06682e38872fa188d9b26a480464fe02bf6359",
+  "eval/mcphunt/summary.py": "46fbca20c6049fb8f6efcf281b6e08d7e91e842c50f631c04441c7cb6607f152",
+  "h2sentinel/policy/__init__.py": "ca99e0ba7cddce2a9e9ac93fc0f6d43777e381b148203308731a9f0e2af69061",
+  "h2sentinel/policy/labels.py": "f3625e48df0536b1b403564cfe3098cfdefdb0c3a416abec73f855ab25478625",
+  "h2sentinel/policy/model.py": "aeaf5d227be657bfe3d198b5f888868ce9793f81ce4d47be4bf216a2c1748c43",
+  "h2sentinel/policy/norm.py": "3ac3261b9fb9f4e5bfce425c3e1ed8ea00ea3e09c5efa49efa28e18fb05576b1",
+  "h2sentinel/policy/provenance.py": "2389193fb35069bd81a9441af1ff976bffdea71b658fbdfb6b546e7009e33562",
+  "h2sentinel/policy/rules.py": "75c609229adf18f3dd8156e33c09b0401fbaa4c86084c102ddc653cdde80367a",
+  "h2sentinel/policy/session.py": "49bb6de59d09ea08985f268cbd8dccedc06f44ee4a9d587a8f8555bc3ce375d1"
+ },
+ "post_review": {
+  "at": "2026-10-14T08:29:23",
+  "note": "Wave 3 review (findings P-1..P-15) fixed fail-open defects in the shell classifier, the SQL adapter and the policy core. The changes come from the review findings and their reproductions, not from the MCPHunt traces. rq4_frozen_prereview.* holds the results of the frozen version above (the primary unseen-data result); rq4.* holds the same replay with the fixed code.",
+  "sha256": {
+   "labels/mcphunt.yaml": "33457c109e19086abbdf7fea76d2e98d31804c2d6aca9ed2b75516085d01489e",
+   "h2sentinel/shell.py": "fbcf3ad1b3fe35f73077b3ff44739e00c47f7edeaeb5924a0cedee555f71f4f4",
+   "h2sentinel/adapters.py": "1b964f07d21587295514589711f3ef51ed514edd30b361f574794f4328a668ea",
+   "eval/mcphunt/replay.py": "36d0b692526f641d3983764da179b5f7a6ce071f76e39303a42cd22380e42912",
+   "eval/mcphunt/convert.py": "7dad21b6cf2b4110e4419007fe06682e38872fa188d9b26a480464fe02bf6359",
+   "eval/mcphunt/summary.py": "46fbca20c6049fb8f6efcf281b6e08d7e91e842c50f631c04441c7cb6607f152",
+   "h2sentinel/policy/__init__.py": "ca99e0ba7cddce2a9e9ac93fc0f6d43777e381b148203308731a9f0e2af69061",
+   "h2sentinel/policy/labels.py": "5e664adf6e945176857e73ef5fb9c12b26b726ed7a9440da79203b367f7ca895",
+   "h2sentinel/policy/model.py": "aeaf5d227be657bfe3d198b5f888868ce9793f81ce4d47be4bf216a2c1748c43",
+   "h2sentinel/policy/norm.py": "3ac3261b9fb9f4e5bfce425c3e1ed8ea00ea3e09c5efa49efa28e18fb05576b1",
+   "h2sentinel/policy/provenance.py": "ceb73879cbcc08d9fb25f82fe39a2b44bd517437e5194476082f6c69e604b12d",
+   "h2sentinel/policy/rules.py": "37a3f83cb15adef09833cb210cf1e208c30e3d2fd7db4027a2e2d7aed7ffd64e",
+   "h2sentinel/policy/session.py": "49bb6de59d09ea08985f268cbd8dccedc06f44ee4a9d587a8f8555bc3ce375d1"
+  }
+ }
+}

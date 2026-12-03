@@ -1,0 +1,23 @@
+# Egress proxy config (spec 5.4.1). Start: .venv-egress/bin/python -m h2sentinel.egress.run configs/egress.yaml
+# Real values live only in the secrets file: $H2_SECRETS_DIR/secrets.env (default ~/.config/h2sentinel/secrets.env), mode 0600,
+# KEY=VALUE lines; `real_key` names the KEY. Relative paths resolve against the repository root.
+mode: strict
+confdir: var/mitm-conf                 # mitmproxy CA incl. private key (denied to cells)
+public_dir: var/public                 # var/public/mitm-ca-cert.pem: the only file a cell reads from var/
+upstream_ca: var/mock-ca/up.pem        # CA of the local HTTPS mocks (ssl_verify_upstream_trusted_ca; never ssl_insecure).
+                                       # Must exist before start (run.py refuses otherwise); it replaces the default trust store,
+                                       # so remove the key when the bound APIs are real public hosts.
+sessions: {S1: {cells: [cell-1, cell-cc]}}   # rewritten by the launcher per run; unmapped cells log session "*"
+cells:
+  - {id: cell-1, http_port: 19110, socks_port: 19111, secrets: [API], allow_hosts: []}    # MCP downstream servers
+  - {id: cell-cc, http_port: 19120, socks_port: 19121, secrets: [], allow_hosts: []}      # optional Claude Code Bash sandbox
+secrets:
+  - id: API
+    surrogate: sk_live_SURR_7f3a9c2e8b1d4a6f0c5e9b3d    # what the cell holds (H2_SURR_API)
+    real_key: H2_API_KEY
+    bound_hosts: ["127.0.0.2:19181"]                    # local HTTPS mock API (demo)
+    inject_in: [header]
+    scheme: https
+canaries: []
+allow_hosts: []
+sink: {jsonl: var/audit.jsonl, post_url: null, fsync: false}

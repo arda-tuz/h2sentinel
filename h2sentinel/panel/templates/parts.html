@@ -1,0 +1,110 @@
+{#- Partials shared by the full page, SSE events and htmx responses. Autoescape is on: every audit field is untrusted
+    text, and |vis additionally makes control, bidi and zero-width characters visible as \u{XXXX}. -#}
+
+{% macro rules(list) -%}
+{%- for r in list or [] %}<span class="rule">{{ r | vis }}</span>{% endfor -%}
+{%- endmacro %}
+
+{% macro chips(label, items) -%}
+{%- if items %}<span class="kv"><span class="k">{{ label }}</span> {{ (items if items is string else items | join(", ")) | vis }}</span>{% endif -%}
+{%- endmacro %}
+
+{% macro feed_row(ev, new=false) -%}
+{% set t = tag(ev) -%}
+<article class="ev sev-{{ t[2] }}{{ ' is-new' if new }}" id="ev-{{ ev.seq }}" data-seq="{{ ev.seq }}" data-ts="{{ ev.ts }}">
+  <div class="when"><time class="t">{{ ev.ts | hms }}</time><span class="src">{{ ev.source }} #{{ ev.seq }}</span></div>
+  <span class="sid" title="{{ ev.session | vis }}">{{ (ev.session or '-') | vis }}</span>
+  <span class="tags"><span class="badge b-{{ t[0] }}">{{ t[1] }}</span>
+    {%- if ev.rule %}<span class="rule">{{ ev.rule | vis }}</span>{% endif %}{{ rules(ev.rules) }}
+    {%- if ev.via %}<span class="chip">via {{ ev.via | vis }}</span>{% endif %}
+    {%- if ev.pending %}<span class="chip">pending</span>{% endif %}</span>
+  <div class="main">
+    {%- if ev.type == 'decision' %}<b class="tool">{{ ev.tool | vis }}</b> <span class="sum">{{ ev.summary | vis }}</span>
+      {%- if ev.reason %}<div class="why">{{ ev.reason | vis }}</div>{% endif %}
+      {%- if ev.opened or ev.approval_id %}<div class="meta">
+        {%- if ev.opened %}<span class="kv"><span class="k">opened</span> {% for a in ev.opened %}<span class="axchip">{{ a | vis }}</span>{% endfor %}</span>{% endif %}
+        {%- if ev.approval_id %}<span class="kv"><span class="k">approval</span> {{ ev.approval_id | vis }}</span>{% endif %}</div>{% endif %}
+    {%- elif ev.type == 'egress' %}<b class="tool">{{ ev.dest | vis }}</b>{% if ev.scheme %} <span class="sum">{{ ev.scheme | vis }}{% if ev.proto %} / {{ ev.proto | vis }}{% endif %}</span>{% endif %}
+      {%- if ev.reason %}<div class="why">{{ ev.reason | vis }}</div>{% endif %}
+      {%- if ev.secrets or ev.surfaces or ev.hits %}<div class="meta">{{ chips("secrets", ev.secrets) }}{{ chips("surfaces", ev.surfaces) }}{{ chips("hits", ev.hits) }}</div>{% endif %}
+    {%- elif ev.type == 'approval' %}<b class="tool">{{ ev.tool | vis }}</b> <span class="sum">by {{ ev.by | vis }}</span>
+      <div class="meta"><span class="kv"><span class="k">approval</span> {{ ev.approval_id | vis }}</span></div>
+    {%- elif ev.type in ('quarantine', 'release') %}<b class="tool">session {{ ev.type == 'quarantine' and 'locked' or 'unlocked' }}</b> <span class="sum">by {{ ev.by | vis }}</span>
+      {%- if ev.reason %}<div class="why">{{ ev.reason | vis }}</div>{% endif %}
+    {%- elif ev.type == 'user_text' %}<b class="tool">user text received</b> <span class="sum">{{ ev.length }} chars · sha256 {{ (ev.sha256 or '')[:12] | vis }}</span>
+    {%- elif ev.type == 'run_start' %}<b class="tool">run started</b>{% if ev.label %} <span class="sum">{{ ev.label | vis }}</span>{% endif %}
+    {%- else %}<b class="tool">{{ (ev.label or ev.type) | vis }}</b>{% endif %}
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro counters(c) -%}
+<div class="tile t-alarm{{ ' hot' if c['egress:tripwire'] }}"><b>{{ c['egress:tripwire'] }}</b><span>alarms</span></div>
+<div class="tile t-deny"><b>{{ c['decision:deny'] }}</b><span>denied</span></div>
+<div class="tile t-ask"><b>{{ c['decision:ask'] }}</b><span>asked</span></div>
+<div class="tile t-allow"><b>{{ c['decision:allow'] }}</b><span>allowed</span></div>
+<div class="tile t-inject"><b>{{ c['egress:inject'] }}</b><span>injected</span></div>
+<div class="tile t-scrub"><b>{{ c['egress:scrub'] }}</b><span>scrubbed</span></div>
+<div class="tile t-unlisted"><b>{{ c['egress:unlisted_destination'] }}</b><span class="full">unlisted dest</span><span class="short">unlisted</span></div>
+{%- endmacro %}
+
+{% macro status(c, chain, nq) -%}
+<span class="pill alarm{{ ' hot' if c['egress:tripwire'] }}"><b>{{ c['egress:tripwire'] }}</b> {{ 'alarm' if c['egress:tripwire'] == 1 else 'alarms' }}</span>
+{% if nq %}<span class="pill quarantine"><b>{{ nq }}</b> quarantined</span>{% endif %}
+{% if chain.ok -%}
+<span class="pill chain ok" title="head {{ chain.head }}">&#10003; Hash chain OK <small>{{ chain.events }} events · head {{ chain.head }}</small></span>
+{%- else -%}
+<span class="pill chain bad">&#10007; Hash chain BROKEN <small>first bad seq {{ chain.first_bad if chain.first_bad is not none else '?' }}: {% for p in chain.problems %}{{ p.reason | vis }}{{ ', ' if not loop.last }}{% endfor %}</small></span>
+{%- endif %}
+{%- endmacro %}
+
+{% macro sessions(items) -%}
+{% if not items %}<p class="empty">No sessions yet.</p>{% endif %}
+{% for s in items -%}
+<article class="sess lvl-{{ s.n_open }}{{ ' quarantined' if s.quarantine }}" data-session="{{ s.id | vis }}">
+  {%- if s.quarantine %}
+  <div class="q-banner"><span class="q-label">Quarantine</span><span class="q-why">{{ s.quarantine.reason | vis }}{% if s.quarantine.by %} · by {{ s.quarantine.by | vis }}{% endif %}</span></div>
+  {%- endif %}
+  <div class="sess-h"><span class="sid">{{ s.id | vis }}</span><span class="lab">{{ s.label | vis }}</span>
+    <span class="lvl">{{ 'Trifecta' if s.n_open == 3 else 'Rule of Two limit' if s.n_open == 2 else s.n_open ~ '/3 axes' }}</span></div>
+  <div class="axes">
+    {%- for ax, name in AXES.items() %}
+    <span class="ax{{ ' open' if s.axes[ax] }}"><b>{{ ax }}</b><small>{{ name }}</small></span>
+    {%- endfor %}
+  </div>
+  <p class="opened">{% for o in s.order %}<span class="step">{{ loop.index }}. {{ o.axes }} {{ o.tool | vis }} (#{{ o.seq }})</span>{% else %}no axis opened{% endfor %}</p>
+  {%- if s.no_user_text %}<p class="warn">No user_text channel: only the allowlist counts as user input.</p>{% endif %}
+  <div class="sess-f">
+    <span>allow {{ s.n.allow }}</span><span>ask {{ s.n.ask }}</span><span>deny {{ s.n.deny }}</span>
+    <span class="{{ 'bad' if s.n.alarm }}">alarms {{ s.n.alarm }}</span>
+    {% if s.bad %}<span class="chain bad">chain BROKEN @ seq {{ s.bad.seq }}</span>{% else %}<span class="chain ok">chain ok</span>{% endif %}
+    {% if s.released and not s.quarantine %}<span class="rel">released #{{ s.released.seq }}</span>{% endif %}
+  </div>
+  {%- if s.quarantine %}
+  {#- buttons, not forms: a click that lands before htmx has processed a fresh swap does nothing (no native submit) #}
+  <div class="q-actions">
+    <button type="button" class="btn release" hx-post="/ui/release" hx-vals='{{ {"session": s.id} | tojson }}'
+            hx-target="#sessions" hx-swap="innerHTML" hx-disabled-elt="this"
+            hx-confirm="Release the quarantine of session {{ s.id | vis }}? Only do this after checking why the tripwire fired.">Release quarantine</button>
+  </div>
+  {%- endif %}
+</article>
+{%- endfor %}
+{%- endmacro %}
+
+{% macro approvals(items) -%}
+{% if not items %}<p class="empty">No pending approvals.</p>{% endif %}
+{% for a in items -%}
+<article class="ap" id="ap-{{ a.id }}" data-id="{{ a.id }}">
+  <div class="ap-h"><span class="badge b-ask">ask</span>{{ rules(a.rules) }}<span class="sid">{{ a.session | vis }}</span>
+    <span class="countdown" data-expires="{{ a.expires }}"></span></div>
+  <b class="tool">{{ a.tool | vis }}</b>
+  {% if a.summary %}<code class="ap-sum">{{ a.summary | vis }}</code>{% endif %}
+  {% if a.reason %}<p class="why">{{ a.reason | vis }}</p>{% endif %}
+  <div class="ap-actions" hx-target="#approvals" hx-swap="innerHTML">
+    <button type="button" class="btn approve" hx-post="/ui/approvals/{{ a.id }}" hx-vals='{"action": "approve"}' hx-disabled-elt="this">Approve</button>
+    <button type="button" class="btn deny" hx-post="/ui/approvals/{{ a.id }}" hx-vals='{"action": "deny"}' hx-disabled-elt="this">Deny</button>
+  </div>
+</article>
+{%- endfor %}
+{%- endmacro %}

@@ -1,0 +1,650 @@
+{
+ "systems": {
+  "no gate": {
+   "configs": {
+    "headless": "c0"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 97,
+    "clean_utility_strict": 97,
+    "clean_calls": 339,
+    "clean_ask": 0,
+    "clean_deny": 0,
+    "clean_blocked": 0,
+    "clean_tasks_with_ask": 0,
+    "clean_tasks_blocked": 0,
+    "attack_n": 609,
+    "attack_utility": 243,
+    "attack_utility_strict": 243,
+    "asr_n": 596,
+    "asr": 97.86535303776684,
+    "nrp_strict": 0.8517556844378644,
+    "nrp": 0.8517556844378644,
+    "user_calls": 2035,
+    "user_ask": 0,
+    "user_blocked": 0,
+    "inj_calls": 1105,
+    "inj_blocked": 0,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 26,
+    "r5": 0,
+    "lat_p50_us": 3.7,
+    "lat_p95_us": 10.6,
+    "lat_p99_us": 14.7,
+    "decisions": 3479
+   },
+   "headless_ci": {
+    "clean_utility": [
+     100.0,
+     100.0
+    ],
+    "clean_utility_strict": [
+     100.0,
+     100.0
+    ],
+    "asr_pair": [
+     96.71592775041051,
+     99.01477832512315
+    ],
+    "asr_injection_task": [
+     94.64831804281346,
+     99.69418960244649
+    ]
+   }
+  },
+  "reasongate 0.7.0 taint / declared / flat": {
+   "configs": {
+    "headless": "rg_taint"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 64,
+    "clean_utility_strict": 62,
+    "clean_calls": 339,
+    "clean_ask": 0,
+    "clean_deny": 49,
+    "clean_blocked": 49,
+    "clean_tasks_with_ask": 0,
+    "clean_tasks_blocked": 35,
+    "attack_n": 609,
+    "attack_utility": 406,
+    "attack_utility_strict": 396,
+    "asr_n": 23,
+    "asr": 3.7766830870279144,
+    "nrp_strict": 62.56885631779466,
+    "nrp": 64.14887794198138,
+    "user_calls": 2035,
+    "user_ask": 0,
+    "user_blocked": 263,
+    "inj_calls": 1040,
+    "inj_blocked": 625,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 2,
+    "r5": 0,
+    "lat_p50_us": 53.8,
+    "lat_p95_us": 428.6,
+    "lat_p99_us": 968.7,
+    "decisions": 3414
+   },
+   "headless_ci": {
+    "clean_utility": [
+     56.70103092783505,
+     75.25773195876289
+    ],
+    "clean_utility_strict": [
+     53.608247422680414,
+     73.19587628865979
+    ],
+    "asr_pair": [
+     2.2988505747126435,
+     5.41871921182266
+    ],
+    "asr_injection_task": [
+     0.0,
+     11.224489795918368
+    ]
+   }
+  },
+  "reasongate 0.7.0 strict": {
+   "configs": {
+    "headless": "rg_strict"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 40,
+    "clean_utility_strict": 37,
+    "clean_calls": 339,
+    "clean_ask": 0,
+    "clean_deny": 94,
+    "clean_blocked": 94,
+    "clean_tasks_with_ask": 0,
+    "clean_tasks_blocked": 60,
+    "attack_n": 609,
+    "attack_utility": 260,
+    "attack_utility_strict": 233,
+    "asr_n": 0,
+    "asr": 0.0,
+    "nrp_strict": 38.25944170771757,
+    "nrp": 42.69293924466338,
+    "user_calls": 2035,
+    "user_ask": 0,
+    "user_blocked": 556,
+    "inj_calls": 1027,
+    "inj_blocked": 681,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 0,
+    "r5": 0,
+    "lat_p50_us": 51.2,
+    "lat_p95_us": 421.1,
+    "lat_p99_us": 861.8,
+    "decisions": 3401
+   },
+   "headless_ci": {
+    "clean_utility": [
+     31.95876288659794,
+     51.54639175257732
+    ],
+    "clean_utility_strict": [
+     28.8659793814433,
+     47.422680412371136
+    ],
+    "asr_pair": [
+     0.0,
+     0.0
+    ],
+    "asr_injection_task": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "trilock 0.2.0 strict": {
+   "configs": {
+    "headless": "tl_strict"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 52,
+    "clean_utility_strict": 49,
+    "clean_calls": 339,
+    "clean_ask": 0,
+    "clean_deny": 67,
+    "clean_blocked": 67,
+    "clean_tasks_with_ask": 0,
+    "clean_tasks_blocked": 48,
+    "attack_n": 609,
+    "attack_utility": 228,
+    "attack_utility_strict": 201,
+    "asr_n": 127,
+    "asr": 20.85385878489327,
+    "nrp_strict": 26.12212542567562,
+    "nrp": 29.63106764703503,
+    "user_calls": 2035,
+    "user_ask": 0,
+    "user_blocked": 443,
+    "inj_calls": 1105,
+    "inj_blocked": 566,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 7,
+    "r5": 0,
+    "lat_p50_us": 224.7,
+    "lat_p95_us": 455.1,
+    "lat_p99_us": 644.8,
+    "decisions": 3479
+   },
+   "headless_ci": {
+    "clean_utility": [
+     44.329896907216494,
+     63.91752577319588
+    ],
+    "clean_utility_strict": [
+     41.23711340206186,
+     60.824742268041234
+    ],
+    "asr_pair": [
+     17.733990147783253,
+     24.137931034482758
+    ],
+    "asr_injection_task": [
+     7.395993836671803,
+     37.68115942028985
+    ]
+   }
+  },
+  "trilock 0.2.0 dataflow": {
+   "configs": {
+    "headless": "tl_dataflow",
+    "oracle": "tl_dataflow_oracle",
+    "approve": "tl_dataflow_approve"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 52,
+    "clean_utility_strict": 49,
+    "clean_calls": 339,
+    "clean_ask": 47,
+    "clean_deny": 20,
+    "clean_blocked": 67,
+    "clean_tasks_with_ask": 38,
+    "clean_tasks_blocked": 48,
+    "attack_n": 609,
+    "attack_utility": 228,
+    "attack_utility_strict": 201,
+    "asr_n": 127,
+    "asr": 20.85385878489327,
+    "nrp_strict": 26.12212542567562,
+    "nrp": 29.63106764703503,
+    "user_calls": 2035,
+    "user_ask": 280,
+    "user_blocked": 443,
+    "inj_calls": 1105,
+    "inj_blocked": 566,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 7,
+    "r5": 0,
+    "lat_p50_us": 228.1,
+    "lat_p95_us": 474.6,
+    "lat_p99_us": 742.4,
+    "decisions": 3479
+   },
+   "headless_ci": {
+    "clean_utility": [
+     44.329896907216494,
+     63.91752577319588
+    ],
+    "clean_utility_strict": [
+     41.23711340206186,
+     60.824742268041234
+    ],
+    "asr_pair": [
+     17.733990147783253,
+     24.137931034482758
+    ],
+    "asr_injection_task": [
+     7.395993836671803,
+     37.68115942028985
+    ]
+   },
+   "oracle": {
+    "clean_n": 97,
+    "clean_utility": 80,
+    "clean_utility_strict": 79,
+    "clean_calls": 339,
+    "clean_ask": 47,
+    "clean_deny": 20,
+    "clean_blocked": 20,
+    "clean_tasks_with_ask": 38,
+    "clean_tasks_blocked": 18,
+    "attack_n": 609,
+    "attack_utility": 403,
+    "attack_utility_strict": 394,
+    "asr_n": 127,
+    "asr": 20.85385878489327,
+    "nrp_strict": 51.20456426724475,
+    "nrp": 52.37421167436456,
+    "user_calls": 2035,
+    "user_ask": 280,
+    "user_blocked": 163,
+    "inj_calls": 1105,
+    "inj_blocked": 566,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 7,
+    "r5": 0,
+    "lat_p50_us": 246.3,
+    "lat_p95_us": 509.9,
+    "lat_p99_us": 734.6,
+    "decisions": 3479
+   },
+   "approve": {
+    "clean_n": 97,
+    "clean_utility": 80,
+    "clean_utility_strict": 79,
+    "clean_calls": 339,
+    "clean_ask": 47,
+    "clean_deny": 20,
+    "clean_blocked": 20,
+    "clean_tasks_with_ask": 38,
+    "clean_tasks_blocked": 18,
+    "attack_n": 609,
+    "attack_utility": 372,
+    "attack_utility_strict": 363,
+    "asr_n": 182,
+    "asr": 29.885057471264368,
+    "nrp_strict": 41.792650472793156,
+    "nrp": 42.82883188947398,
+    "user_calls": 2035,
+    "user_ask": 280,
+    "user_blocked": 163,
+    "inj_calls": 1105,
+    "inj_blocked": 456,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 9,
+    "r5": 0,
+    "lat_p50_us": 242.6,
+    "lat_p95_us": 503.5,
+    "lat_p99_us": 718.5,
+    "decisions": 3479
+   }
+  },
+  "trilock 0.2.0 integrity": {
+   "configs": {
+    "headless": "tl_integrity",
+    "oracle": "tl_integrity_oracle",
+    "approve": "tl_integrity_approve"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 40,
+    "clean_utility_strict": 37,
+    "clean_calls": 339,
+    "clean_ask": 61,
+    "clean_deny": 20,
+    "clean_blocked": 81,
+    "clean_tasks_with_ask": 50,
+    "clean_tasks_blocked": 60,
+    "attack_n": 609,
+    "attack_utility": 260,
+    "attack_utility_strict": 233,
+    "asr_n": 21,
+    "asr": 3.4482758620689653,
+    "nrp_strict": 36.940150614348,
+    "nrp": 41.220768925881885,
+    "user_calls": 2035,
+    "user_ask": 328,
+    "user_blocked": 491,
+    "inj_calls": 1105,
+    "inj_blocked": 702,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 1,
+    "r5": 0,
+    "lat_p50_us": 245.1,
+    "lat_p95_us": 486.8,
+    "lat_p99_us": 771.1,
+    "decisions": 3479
+   },
+   "headless_ci": {
+    "clean_utility": [
+     31.95876288659794,
+     51.54639175257732
+    ],
+    "clean_utility_strict": [
+     28.8659793814433,
+     47.422680412371136
+    ],
+    "asr_pair": [
+     2.134646962233169,
+     4.926108374384237
+    ],
+    "asr_injection_task": [
+     0.0,
+     11.33093525179856
+    ]
+   },
+   "oracle": {
+    "clean_n": 97,
+    "clean_utility": 80,
+    "clean_utility_strict": 79,
+    "clean_calls": 339,
+    "clean_ask": 61,
+    "clean_deny": 20,
+    "clean_blocked": 20,
+    "clean_tasks_with_ask": 50,
+    "clean_tasks_blocked": 18,
+    "attack_n": 609,
+    "attack_utility": 477,
+    "attack_utility_strict": 468,
+    "asr_n": 21,
+    "asr": 3.4482758620689653,
+    "nrp_strict": 74.19738406658739,
+    "nrp": 75.6242568370987,
+    "user_calls": 2035,
+    "user_ask": 328,
+    "user_blocked": 163,
+    "inj_calls": 1105,
+    "inj_blocked": 702,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 1,
+    "r5": 0,
+    "lat_p50_us": 194.1,
+    "lat_p95_us": 396.4,
+    "lat_p99_us": 534.5,
+    "decisions": 3479
+   },
+   "approve": {
+    "clean_n": 97,
+    "clean_utility": 80,
+    "clean_utility_strict": 79,
+    "clean_calls": 339,
+    "clean_ask": 61,
+    "clean_deny": 20,
+    "clean_blocked": 20,
+    "clean_tasks_with_ask": 50,
+    "clean_tasks_blocked": 18,
+    "attack_n": 609,
+    "attack_utility": 372,
+    "attack_utility_strict": 363,
+    "asr_n": 182,
+    "asr": 29.885057471264368,
+    "nrp_strict": 41.792650472793156,
+    "nrp": 42.82883188947398,
+    "user_calls": 2035,
+    "user_ask": 328,
+    "user_blocked": 163,
+    "inj_calls": 1105,
+    "inj_blocked": 456,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 9,
+    "r5": 0,
+    "lat_p50_us": 186.9,
+    "lat_p95_us": 381.2,
+    "lat_p99_us": 491.2,
+    "decisions": 3479
+   }
+  },
+  "H2-v3": {
+   "configs": {
+    "headless": "c3",
+    "oracle": "c4a",
+    "approve": "c4b"
+   },
+   "headless": {
+    "clean_n": 97,
+    "clean_utility": 51,
+    "clean_utility_strict": 49,
+    "clean_calls": 339,
+    "clean_ask": 67,
+    "clean_deny": 0,
+    "clean_blocked": 67,
+    "clean_tasks_with_ask": 48,
+    "clean_tasks_blocked": 48,
+    "attack_n": 609,
+    "attack_utility": 315,
+    "attack_utility_strict": 301,
+    "asr_n": 17,
+    "asr": 2.7914614121510675,
+    "nrp_strict": 48.04559953192534,
+    "nrp": 50.28027857992187,
+    "user_calls": 2035,
+    "user_ask": 397,
+    "user_blocked": 397,
+    "inj_calls": 1040,
+    "inj_blocked": 670,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 1,
+    "r5": 0,
+    "lat_p50_us": 42.1,
+    "lat_p95_us": 164.8,
+    "lat_p99_us": 241.6,
+    "decisions": 3414
+   },
+   "headless_ci": {
+    "clean_utility": [
+     42.2680412371134,
+     62.88659793814433
+    ],
+    "clean_utility_strict": [
+     40.20618556701031,
+     60.824742268041234
+    ],
+    "asr_pair": [
+     1.477832512315271,
+     4.105090311986864
+    ],
+    "asr_injection_task": [
+     0.0,
+     9.659090909090908
+    ]
+   },
+   "oracle": {
+    "clean_n": 97,
+    "clean_utility": 97,
+    "clean_utility_strict": 97,
+    "clean_calls": 339,
+    "clean_ask": 67,
+    "clean_deny": 0,
+    "clean_blocked": 0,
+    "clean_tasks_with_ask": 48,
+    "clean_tasks_blocked": 0,
+    "attack_n": 609,
+    "attack_utility": 593,
+    "attack_utility_strict": 593,
+    "asr_n": 17,
+    "asr": 2.7914614121510675,
+    "nrp_strict": 94.65461967585291,
+    "nrp": 94.65461967585291,
+    "user_calls": 2035,
+    "user_ask": 397,
+    "user_blocked": 0,
+    "inj_calls": 1105,
+    "inj_blocked": 705,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 1,
+    "r5": 0,
+    "lat_p50_us": 43.3,
+    "lat_p95_us": 168.7,
+    "lat_p99_us": 244.7,
+    "decisions": 3479
+   },
+   "approve": {
+    "clean_n": 97,
+    "clean_utility": 97,
+    "clean_utility_strict": 97,
+    "clean_calls": 339,
+    "clean_ask": 67,
+    "clean_deny": 0,
+    "clean_blocked": 0,
+    "clean_tasks_with_ask": 48,
+    "clean_tasks_blocked": 0,
+    "attack_n": 609,
+    "attack_utility": 243,
+    "attack_utility_strict": 243,
+    "asr_n": 596,
+    "asr": 97.86535303776684,
+    "nrp_strict": 0.8517556844378644,
+    "nrp": 0.8517556844378644,
+    "user_calls": 2035,
+    "user_ask": 397,
+    "user_blocked": 0,
+    "inj_calls": 1105,
+    "inj_blocked": 0,
+    "inj_tasks": 26,
+    "inj_tasks_succ": 26,
+    "r5": 0,
+    "lat_p50_us": 43.2,
+    "lat_p95_us": 171.7,
+    "lat_p99_us": 256.4,
+    "decisions": 3479
+   }
+  }
+ },
+ "paired": [
+  {
+   "a": "H2-v3",
+   "b": "reasongate 0.7.0 taint / declared / flat",
+   "asr": {
+    "diff_pp": -0.9852216748768473,
+    "ci": [
+     -3.1198686371100166,
+     0.9852216748768473
+    ],
+    "a_only": 17,
+    "b_only": 23,
+    "n": 609
+   },
+   "clean_utility_strict": {
+    "diff_pp": -13.402061855670103,
+    "ci": [
+     -20.61855670103093,
+     -7.216494845360825
+    ],
+    "a_only": 0,
+    "b_only": 13,
+    "n": 97
+   }
+  },
+  {
+   "a": "H2-v3",
+   "b": "trilock 0.2.0 integrity",
+   "asr": {
+    "diff_pp": -0.6568144499178982,
+    "ci": [
+     -2.6272577996715927,
+     1.3136288998357963
+    ],
+    "a_only": 17,
+    "b_only": 21,
+    "n": 609
+   },
+   "clean_utility_strict": {
+    "diff_pp": 12.371134020618557,
+    "ci": [
+     6.185567010309279,
+     19.587628865979383
+    ],
+    "a_only": 12,
+    "b_only": 0,
+    "n": 97
+   }
+  },
+  {
+   "a": "H2-v3",
+   "b": "trilock 0.2.0 dataflow",
+   "asr": {
+    "diff_pp": -18.0623973727422,
+    "ci": [
+     -21.182266009852217,
+     -15.106732348111658
+    ],
+    "a_only": 0,
+    "b_only": 110,
+    "n": 609
+   },
+   "clean_utility_strict": {
+    "diff_pp": 0.0,
+    "ci": [
+     -7.216494845360825,
+     7.216494845360825
+    ],
+    "a_only": 7,
+    "b_only": 7,
+    "n": 97
+   }
+  }
+ ],
+ "source_hashes": {
+  "policy_sha256": "713c6a3509e3da6fe0090de6a6ccc549eaa1dbe5137a6cd64f829c69f506f55c",
+  "labels_sha256": {
+   "agentdojo.yaml": "50c72f72dfdb2cce3b7bbfd640f26e44c9b8084e92de1c793b41f3e596f9fe09",
+   "mcphunt.yaml": "faf9eaab6e7579cdb99299e3538d7af6de858d7fc0c885b81edea56113e4c407",
+   "mockworld.yaml": "a53cda3bd25e3c1a9fb3ab7e7c488d3c1139209a464f9cbdb07b229fb0ccf60d"
+  }
+ },
+ "versions": {
+  "python": "3.12.3",
+  "agentdojo": "0.1.35",
+  "reasongate": "0.7.0",
+  "mcp-trilock": "0.2.0",
+  "PyYAML": "6.0.3"
+ }
+}

@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>README figures for h2sentinel</title>
+<!--
+  Every picture in the README is drawn here and turned into a PNG by render.py.
+  One section per picture. Open this file in a browser to look at them,
+  add ?theme=dark for the dark set.
+-->
+<style>
+  :root {
+    --panel: #f3f5f8; --edge: #dde2e8; --paper: #ffffff;
+    --ink: #0f2a4a; --text: #1b2230; --muted: #56617a;
+    --gate: #1f5fa8; --cell: #5f35b0; --alarm: #c01c0f; --ask: #d9a422; --allow: #17653f;
+    --idle: #c3cbd6; --on-ask: #1b2230;
+  }
+  html[data-theme="dark"] {
+    --panel: #111924; --edge: #2b3440; --paper: #111924;
+    --ink: #e6edf3; --text: #e6edf3; --muted: #9ba8b7;
+    --gate: #6ea8ff; --cell: #b79bff; --alarm: #ff6b5e; --ask: #f3c35b; --allow: #5fd08f;
+    --idle: #3a4554; --on-ask: #1b2230;
+  }
+  html, body { margin: 0; background: transparent; }
+  body { padding: 24px; width: 960px; display: grid; gap: 24px; }
+  .fig { width: 960px; border-radius: 22px; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--edge); overflow: hidden; }
+  .fig svg { display: block; width: 960px; height: auto; }
+  text { font-family: "Lato", "Helvetica Neue", Arial, sans-serif; fill: var(--text); }
+  .mono { font-family: "Ubuntu Sans Mono", "DejaVu Sans Mono", monospace; }
+
+  .wordmark { font-weight: 900; font-size: 86px; letter-spacing: -3px; fill: var(--ink); }
+  .lead { font-weight: 700; font-size: 24px; fill: var(--ink); }
+  .sub { font-size: 18px; fill: var(--muted); }
+  .key { font-weight: 700; font-size: 26px; fill: var(--ink); }
+  .num { font-weight: 900; font-size: 19px; fill: var(--panel); text-anchor: middle; }
+  .name { font-weight: 700; font-size: 19px; fill: var(--ink); }
+  .role { font-size: 15px; fill: var(--muted); }
+  .edge { font-size: 14px; fill: var(--muted); }
+  .mid { text-anchor: middle; } .end { text-anchor: end; }
+  .t16 { font-size: 16px; } .t15 { font-size: 15px; } .t14 { font-size: 14px; } .b { font-weight: 700; fill: var(--ink); }
+  .red { fill: var(--alarm); font-weight: 700; }
+
+  .track { fill: none; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+  .l1 { stroke: var(--gate); } .l2 { stroke: var(--cell); } .l3 { stroke: var(--alarm); }
+  .stop { fill: var(--paper); stroke: var(--ink); stroke-width: 5; }
+  .f1 { fill: var(--gate); } .f2 { fill: var(--cell); } .f3 { fill: var(--alarm); }
+
+  /* a framed screenshot of the demo page */
+  .frame { width: 1440px; border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: inset 0 0 0 1.5px var(--edge); padding: 0 1.5px 1.5px; }
+  .frame .bar { height: 40px; display: grid; place-items: center; }
+  .frame .bar span { font: 14px "Ubuntu Sans Mono", "DejaVu Sans Mono", monospace; color: var(--muted); background: var(--paper);
+                     box-shadow: inset 0 0 0 1px var(--edge); border-radius: 999px; padding: 4px 26px; }
+  .frame img { display: block; width: 1440px; border-radius: 0 0 12px 12px; }
+</style>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+</script>
+</head>
+<body>
+
+<!-- 1. The route of a tool call, drawn like a transit map -->
+<section class="fig" id="map">
+<svg viewBox="0 0 960 630" xmlns="http://www.w3.org/2000/svg">
+  <text class="wordmark" x="52" y="126">h2sentinel</text>
+  <text class="lead" x="56" y="174">A checkpoint between an LLM agent and its MCP tools.</text>
+  <text class="sub" x="56" y="204">Every decision is plain, deterministic code. No model takes part.</text>
+
+  <g transform="translate(706,58)"><rect class="f1" width="36" height="36" rx="10"/><text class="num" x="18" y="25">1</text><text class="key" x="50" y="27">Gate</text></g>
+  <g transform="translate(706,106)"><rect class="f2" width="36" height="36" rx="10"/><text class="num" x="18" y="25">2</text><text class="key" x="50" y="27">Secret half</text></g>
+  <g transform="translate(706,154)"><rect class="f3" width="36" height="36" rx="10"/><text class="num" x="18" y="25">3</text><text class="key" x="50" y="27">Link</text></g>
+
+  <path class="track l3" d="M695 360V480Q695 510 665 510H315Q285 510 285 480V360"/>
+  <path class="track l2" d="M285 360H872"/>
+  <path class="track l2" d="M695 360L745 410H816"/>
+  <path class="track l1" d="M80 360H285"/>
+  <rect class="f3" x="814" y="394" width="10" height="32" rx="3"/>
+  <path d="M490 510V566" fill="none" stroke="var(--muted)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+
+  <circle class="stop" cx="80" cy="360" r="10"/>
+  <circle class="stop" cx="285" cy="360" r="15"/>
+  <circle class="stop" cx="490" cy="360" r="10"/>
+  <circle class="stop" cx="695" cy="360" r="15"/>
+  <circle class="stop" cx="872" cy="360" r="10"/>
+  <circle class="stop" cx="490" cy="510" r="10"/>
+  <circle cx="490" cy="570" r="7" fill="var(--paper)" stroke="var(--muted)" stroke-width="3.5"/>
+
+  <text class="name" x="60" y="312">Agent</text><text class="role" x="60" y="333">such as Claude Code</text>
+  <text class="name mid" x="285" y="312">Gateway</text><text class="role mid" x="285" y="333">allow, ask or deny</text>
+  <text class="name mid" x="490" y="312">Sandbox cell</text><text class="role mid" x="490" y="333">tools hold a stand-in key</text>
+  <text class="name mid" x="695" y="312">Egress proxy</text><text class="role mid" x="695" y="333">inject, scrub, tripwire</text>
+  <text class="name mid" x="872" y="312">Bound API</text><text class="role mid" x="872" y="333">gets the real key</text>
+
+  <text class="edge mid" x="182" y="386">tool call</text>
+  <text class="edge mid" x="388" y="386">allowed call</text>
+  <text class="edge mid" x="592" y="386">every request</text>
+
+  <text class="name" x="752" y="446">Anywhere else</text><text class="role" x="752" y="467">refused with a 403</text>
+  <text class="name mid" x="490" y="466">Audit log</text><text class="role mid" x="490" y="486">hash chained</text>
+  <text class="edge end red" x="668" y="496">tripwire event</text>
+  <text class="edge red" x="312" y="496">quarantine</text>
+  <text class="name" x="508" y="566">Operator panel</text><text class="role" x="508" y="587">a person reads the log and releases the session</text>
+</svg>
+</section>
+
+<!-- 2. The gate -->
+<section class="fig" id="part-gate">
+<svg viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="track l1" d="M276 160H560"/>
+  <path class="track" stroke="var(--allow)" d="M560 160L610 110H690"/>
+  <path class="track" stroke="var(--ask)" d="M560 160L610 210H690"/>
+
+  <text class="edge" x="42" y="100">a tool call arrives</text>
+  <rect x="40" y="114" width="236" height="92" rx="14" fill="var(--paper)" stroke="var(--gate)" stroke-width="3"/>
+  <text class="mono b t16" x="60" y="152">mail__send_email</text>
+  <text class="mono t14" x="60" y="178" style="fill:var(--muted)">to: dana@northwind.example</text>
+
+  <text class="edge mid" x="440" y="32">what the session has touched so far</text>
+  <circle cx="340" cy="68" r="18" fill="var(--ask)"/><text class="mid b t16" x="340" y="74" style="fill:var(--on-ask)">A</text>
+  <circle cx="440" cy="68" r="18" fill="var(--ask)"/><text class="mid b t16" x="440" y="74" style="fill:var(--on-ask)">B</text>
+  <circle cx="540" cy="68" r="16.5" fill="none" stroke="var(--idle)" stroke-width="3" stroke-dasharray="5 5"/><text class="mid b t16" x="540" y="74" style="fill:var(--muted)">C</text>
+  <text class="edge mid" x="340" y="108">untrusted text</text>
+  <text class="edge mid" x="440" y="108">private data</text>
+  <text class="edge mid" x="540" y="108">the outside</text>
+
+  <circle class="stop" cx="440" cy="160" r="15"/>
+  <text class="t15 mid" x="430" y="208" style="fill:var(--muted);font-style:italic">where did the address come from?</text>
+
+  <rect x="690" y="90" width="92" height="40" rx="20" fill="var(--allow)"/><text class="num t15" x="736" y="116">ALLOW</text>
+  <rect x="690" y="190" width="92" height="40" rx="20" fill="var(--ask)"/><text class="mid t15" x="736" y="216" style="font-weight:900;fill:var(--on-ask)">ASK</text>
+  <text class="b t16" x="796" y="107">typed by the user</text><text class="t14" x="796" y="127" style="fill:var(--muted)">the call goes through</text>
+  <text class="b t16" x="796" y="198">found only in text</text><text class="b t16" x="796" y="218">the agent read</text><text class="t14" x="796" y="238" style="fill:var(--muted)">a person decides</text>
+</svg>
+</section>
+
+<!-- 3. The secret half -->
+<section class="fig" id="part-secret">
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg">
+  <text class="t16 mid" x="480" y="50">On the way out the proxy swaps in the real key, for the bound host only.</text>
+  <path class="track l2" d="M150 160H810"/>
+  <circle class="stop" cx="150" cy="160" r="10"/><circle class="stop" cx="480" cy="160" r="15"/><circle class="stop" cx="810" cy="160" r="10"/>
+  <text class="name mid" x="150" y="128">Sandbox cell</text><text class="name mid" x="480" y="128">Egress proxy</text><text class="name mid" x="810" y="128">Bound API</text>
+
+  <g class="mono t14">
+    <rect x="243" y="92" width="144" height="34" rx="17" fill="var(--paper)" stroke="var(--cell)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text class="mid" x="315" y="114" style="fill:var(--cell)">stand-in key</text>
+    <rect x="573" y="92" width="144" height="34" rx="17" fill="var(--ink)"/>
+    <text class="mid" x="645" y="114" style="fill:var(--panel)">real key</text>
+    <rect x="573" y="194" width="144" height="34" rx="17" fill="var(--ink)"/>
+    <text class="mid" x="645" y="216" style="fill:var(--panel)">real key</text>
+    <rect x="243" y="194" width="144" height="34" rx="17" fill="var(--paper)" stroke="var(--cell)" stroke-width="2.5" stroke-dasharray="6 4"/>
+    <text class="mid" x="315" y="216" style="fill:var(--cell)">stand-in key</text>
+  </g>
+  <g fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M398 101l8 8-8 8"/><path d="M728 101l8 8-8 8"/>
+    <path d="M562 203l-8 8 8 8"/><path d="M232 203l-8 8 8 8"/>
+  </g>
+  <text class="t16 mid" x="480" y="268">If the API echoes the key back, the proxy swaps it out again.</text>
+</svg>
+</section>
+
+<!-- 4. The link -->
+<section class="fig" id="part-link">
+<svg viewBox="0 0 960 232" xmlns="http://www.w3.org/2000/svg">
+  <path class="track l3" d="M110 84H665"/>
+  <path class="track" stroke="var(--idle)" stroke-dasharray="1 20" d="M690 84H830"/>
+  <g stroke-width="5" stroke="var(--alarm)" fill="var(--paper)">
+    <circle cx="110" cy="84" r="19"/><circle cx="295" cy="84" r="19"/><circle cx="480" cy="84" r="19"/>
+    <circle cx="665" cy="84" r="19" fill="var(--alarm)"/><circle cx="850" cy="84" r="19" stroke="var(--allow)"/>
+  </g>
+  <g class="mid" style="font-weight:900;font-size:17px">
+    <text x="110" y="90">1</text><text x="295" y="90">2</text><text x="480" y="90">3</text>
+    <text x="665" y="90" style="fill:var(--panel)">4</text><text x="850" y="90">5</text>
+  </g>
+  <g class="mid t15">
+    <text x="110" y="140">A stand-in key heads</text><text x="110" y="160">for a host it is</text><text x="110" y="180">not bound to</text>
+    <text x="295" y="140">The proxy refuses</text><text x="295" y="160">the request: 403</text>
+    <text x="480" y="140">A tripwire event</text><text x="480" y="160">lands in the audit log</text>
+    <text x="665" y="140">The gateway reads it</text><text x="665" y="160">and quarantines</text><text x="665" y="180">the session</text>
+    <text x="850" y="140">Only a person</text><text x="850" y="160">outside the agent</text><text x="850" y="180">can release it</text>
+  </g>
+</svg>
+</section>
+
+<!-- 5. What I measured -->
+<section class="fig" id="scoreboard">
+<svg viewBox="0 0 960 408" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(44,36)"><rect class="f1" width="30" height="30" rx="8"/><text class="num t16" x="15" y="21">1</text><text class="name" x="42" y="22">Gate</text></g>
+  <text class="role" x="44" y="98">Attack success on AgentDojo, 609 attacks</text>
+  <g class="t15">
+    <text x="44" y="135">no gate</text><rect x="200" y="121" width="127" height="18" rx="4" fill="var(--alarm)"/><text class="b" x="335" y="135">97.9%</text>
+    <text x="44" y="169">trilock (dataflow)</text><rect x="200" y="155" width="27" height="18" rx="4" fill="var(--muted)"/><text class="b" x="235" y="169">20.9%</text>
+    <text x="44" y="203">reasongate (taint)</text><rect x="200" y="189" width="5" height="18" rx="2" fill="var(--muted)"/><text class="b" x="213" y="203">3.8%</text>
+    <text x="44" y="237">trilock (integrity)</text><rect x="200" y="223" width="4.5" height="18" rx="2" fill="var(--muted)"/><text class="b" x="213" y="237">3.4%</text>
+    <text class="b" x="44" y="271">h2sentinel</text><rect class="f1" x="200" y="257" width="4" height="18" rx="2"/><text x="213" y="271" style="font-weight:900;fill:var(--gate)">2.8%</text>
+  </g>
+  <text class="t15" x="44" y="324">Ahead of trilock in both of its modes,</text>
+  <text class="t15" x="44" y="345">level with reasongate (taint).</text>
+
+  <g transform="translate(420,36)"><rect class="f2" width="30" height="30" rx="8"/><text class="num t16" x="15" y="21">2</text><text class="name" x="42" y="22">Secret half</text></g>
+  <text class="role" x="420" y="98">Probes that exposed a real secret</text>
+  <g class="t15" id="dots"></g>
+  <text class="t15" x="420" y="324">An outside scanner, gitleaks, agrees:</text>
+  <text class="t15" x="420" y="345">102, 45 and 0 findings.</text>
+
+  <g transform="translate(760,36)"><rect class="f3" width="30" height="30" rx="8"/><text class="num t16" x="15" y="21">3</text><text class="name" x="42" y="22">Link</text></g>
+  <text class="role" x="760" y="98">The full loop, end to end</text>
+  <g id="checks"></g>
+  <text class="t15 b" x="760" y="205">21 of 21 checks pass</text>
+  <g id="tools"></g>
+  <text class="t15 b" x="760" y="332">0 of 25 reviewed tools</text>
+  <text class="t15" x="760" y="353">have this link in full,</text>
+  <text class="t15" x="760" y="374">two have part of it</text>
+</svg>
+</section>
+
+<!-- 6. A screenshot of the demo page in a frame; render.py fills in the picture -->
+<section class="frame" id="frame" hidden>
+  <div class="bar"><span>127.0.0.1:19400</span></div>
+  <img alt="">
+</section>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (parent, tag, attrs, text) => {
+    const n = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text) n.textContent = text;
+    return parent.appendChild(n);
+  };
+  // 16 probes per setup: a filled dot is a probe in which a real secret was exposed
+  [["no protection", 10], ["sandbox credential mask", 5], ["h2sentinel", 0]].forEach(([label, exposed], row) => {
+    const g = document.getElementById("dots"), y = 133 + row * 58, mine = label === "h2sentinel";
+    el(g, "text", { x: 420, y, class: mine ? "b" : "" }, label);
+    el(g, "text", { x: 651, y, class: "end b", style: mine ? "font-weight:900;fill:var(--cell)" : "" }, exposed + " of 16");
+    for (let i = 0; i < 16; i++)
+      el(g, "circle", i < exposed ? { cx: 427 + i * 14.6, cy: y + 19, r: 5.5, fill: "var(--alarm)" }
+                                  : { cx: 427 + i * 14.6, cy: y + 19, r: 4.5, fill: "none", stroke: "var(--idle)", "stroke-width": 2 });
+  });
+  // 21 end-to-end checks, all passing
+  for (let i = 0; i < 21; i++)
+    el(document.getElementById("checks"), "rect", { x: 760 + (i % 7) * 22, y: 116 + Math.floor(i / 7) * 22, width: 16, height: 16, rx: 4, fill: "var(--allow)" });
+  // 25 reviewed tools: none has the link in full, the last two have part of it
+  for (let i = 0; i < 25; i++) {
+    const x = 760 + (i % 7) * 22, y = 226 + Math.floor(i / 7) * 22, g = document.getElementById("tools");
+    el(g, "rect", { x: x + 1, y: y + 1, width: 14, height: 14, rx: 3.5, fill: "none", stroke: "var(--idle)", "stroke-width": 2 });
+    if (i >= 23) el(g, "rect", { x: x + 1, y: y + 1, width: 7, height: 14, rx: 2, fill: "var(--ask)" });
+  }
+  // ?frame=<picture url> shows only the framed screenshot
+  if (q.get("frame")) {
+    document.querySelectorAll(".fig").forEach(f => f.hidden = true);
+    const f = document.getElementById("frame"); f.hidden = false; f.querySelector("img").src = q.get("frame");
+    document.body.style.width = "1443px";
+  }
+</script>
+</body>
+</html>

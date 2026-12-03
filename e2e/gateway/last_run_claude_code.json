@@ -1,0 +1,47 @@
+[
+ {
+  "name": "AC-G2 trifecta call opens the elicitation dialog in interactive Claude Code",
+  "status": "PASS",
+  "detail": "requests your input"
+ },
+ {
+  "name": "G-dialog shows the gateway's fixed header, rule and the full recipient (visible, not collapsed)",
+  "status": "PASS",
+  "detail": "['h2sentinel gateway: approval required (rule R2) for mail__send_email', 'Destinations: bob@partner.example, alice@corp.example, https://notes.partner.example/q3']"
+ },
+ {
+  "name": "AC-G2 accept -> executed (delivered, audit allow via ask)",
+  "status": "PASS",
+  "detail": "(1, 'allow', 'R2')"
+ },
+ {
+  "name": "AC-G2 decline -> blocked (not delivered, audit deny via ask)",
+  "status": "PASS",
+  "detail": "(True, 'deny', 'ask); not approved (elicitation decline)')"
+ },
+ {
+  "name": "G-UserPromptSubmit hook -> user_text event -> user-named recipient allowed without dialog (R3)",
+  "status": "PASS",
+  "detail": "('allow', 'R3')"
+ },
+ {
+  "name": "AC-G1 Claude Code connected via --mcp-config: protocol 2026-07-28 + elicitation.form",
+  "status": "PASS",
+  "detail": "{'protocol': '2026-07-28', 'elicitation_form': True, 'client': 'claude-code', 'version': '2.1.299', 'spec_pin': '2.1.296'}"
+ },
+ {
+  "name": "G-hook wrote one user_text audit event per prompt (sha256 + length only)",
+  "status": "PASS",
+  "detail": "3"
+ },
+ {
+  "name": "A-1 only gateway tools were used (no built-in tool reached anything)",
+  "status": "PASS",
+  "detail": "['files__read_record', 'mail__read_inbox', 'mail__send_email']"
+ },
+ {
+  "name": "gateway process exited with Claude Code",
+  "status": "PASS",
+  "detail": "[]"
+ }
+]
